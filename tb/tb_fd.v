@@ -234,10 +234,10 @@ module tb_fd;
         confere(!x2_antes && combo_antes >= 1 && score == score_antes + 100 + combo_antes,
                 "5f. 2o acerto seguido sem x2 soma 100 + combo");
 
-        // Mao parada a 15 cm: soma presenca (+1/leitura), 0 movimentos
+        // Mao parada a 15 cm: soma presenca (+2/leitura), 0 movimentos
         mao(15);
         leituras(6);
-        confere(energia >= 8'd4 && movimentos == 16'd0 && !x2_ativo,
+        confere(energia >= 8'd8 && movimentos == 16'd0 && !x2_ativo,
                 "6a. mao parada a 15 cm enche barra sem contar movimentos");
 
         // Vai-e-vem 10 <-> 20 cm ate encher (255) e ligar x2_ativo
@@ -247,7 +247,7 @@ module tb_fd;
             leituras(1);
             k = k + 1;
         end
-        confere(x2_ativo && ativacoes == 7'd1 && movimentos >= 16'd70,
+        confere(x2_ativo && ativacoes == 7'd1 && movimentos >= 16'd35,
                 "6b. vai-e-vem 10<->20 cm ativa x2_ativo (ativacoes=1)");
 
         // Acertos durante x2_ativo: pontuacao em dobro 2 * (100 + combo)

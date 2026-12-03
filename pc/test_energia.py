@@ -122,7 +122,7 @@ def test_sim_enchimento_g_e_h():
     sim = I.SimulationEngine()
     falso = [False] * 5
 
-    # 1. Tecla G (mao parada a 15 cm): ~15,3 s (918 quadros), 0 movimentos
+    # 1. Tecla G (mao parada a 15 cm): ~7,7 s (~461 quadros), 0 movimentos
     _entra_em_play(sim, 0)
     quadros_g = 0
     pkt = None
@@ -137,14 +137,14 @@ def test_sim_enchimento_g_e_h():
     assert pkt["ativacoes"] == 1
     assert pkt["movimentos"] == 0, f"Mao parada contou movimento: {pkt['movimentos']}"
     assert pkt["dist_cm"] == 15
-    assert 14.5 <= tempo_g <= 16.0, f"Tempo G fora de ~15 s: {tempo_g:.2f} s"
+    assert 7.2 <= tempo_g <= 8.2, f"Tempo G fora de ~7,7 s: {tempo_g:.2f} s"
 
     # Soltar G e H deve emitir dist_cm = 0 (sem eco) na proxima leitura
     for _ in range(5):
         pkt_solto = sim.step(falso, mao=False, mov=False)
     assert pkt_solto["dist_cm"] == 0, f"Soltar teclas devia dar sem eco (0), deu {pkt_solto['dist_cm']}"
 
-    # 2. Nova partida zera no COUNTDOWN; tecla H (vai-e-vem 10 <-> 20 cm): ~5,17 s
+    # 2. Nova partida zera no COUNTDOWN; tecla H (vai-e-vem 10 <-> 20 cm): ~2,65 s
     _entra_em_play(sim, 0)
     assert sim._energia == 0 and sim._movimentos == 0 and sim._ativacoes == 0
     quadros_h = 0
@@ -161,8 +161,8 @@ def test_sim_enchimento_g_e_h():
     assert dists_vistas == {10, 20}, f"H devia alternar 10 e 20 cm, viu {dists_vistas}"
     assert pkt["energia"] == 255
     assert pkt["ativacoes"] == 1
-    assert pkt["movimentos"] == 85, f"Esperado 85 movimentos ate encher, deu {pkt['movimentos']}"
-    assert 4.8 <= tempo_h <= 5.5, f"Tempo H fora de ~5 s: {tempo_h:.2f} s"
+    assert pkt["movimentos"] == 43, f"Esperado 43 movimentos ate encher, deu {pkt['movimentos']}"
+    assert 2.3 <= tempo_h <= 3.0, f"Tempo H fora de ~2,6 s: {tempo_h:.2f} s"
     print(f"[OK] enchimento --sim: G={tempo_g:.2f}s ({quadros_g} q, mov=0), "
           f"H={tempo_h:.2f}s ({quadros_h} q, mov={pkt['movimentos']})")
 

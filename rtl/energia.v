@@ -14,9 +14,9 @@
  *     Leituras 0 (sem eco) ou fora da faixa sao ignoradas (nao somam
  *     energia nem contam movimento) e desarmam a comparacao com a leitura
  *     anterior.
- *   - Enchimento (fora do x2): a cada leitura valida soma GANHO_PRESENCA (1).
+ *   - Enchimento (fora do x2): a cada leitura valida soma GANHO_PRESENCA (2).
  *     Se a leitura anterior tambem foi valida e |dist_cm - dist_anterior| >=
- *     LIMIAR_MOV (3 cm), soma tambem GANHO_MOV (2) e incrementa movimentos.
+ *     LIMIAR_MOV (3 cm), soma tambem GANHO_MOV (4) e incrementa movimentos.
  *   - Energia satura em ENERGIA_MAX (255). Ao atingir ENERGIA_MAX, liga
  *     x2_ativo por DURACAO_X2 (480) quadros (8 s a 60 fps) e incrementa
  *     ativacoes (saturando em 127).
@@ -29,8 +29,8 @@
 module energia #(
     parameter integer DIST_MIN       = 5,
     parameter integer DIST_MAX       = 30,
-    parameter integer GANHO_PRESENCA = 1,
-    parameter integer GANHO_MOV      = 2,
+    parameter integer GANHO_PRESENCA = 2,
+    parameter integer GANHO_MOV      = 4,
     parameter integer LIMIAR_MOV     = 3,
     parameter integer ENERGIA_MAX    = 255,
     parameter integer DURACAO_X2     = 480

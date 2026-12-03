@@ -272,8 +272,8 @@ LEITURA_FRAMES = 3.6  # ~60 ms entre leituras do HC-SR04, em quadros de 1/60 s
 # Parametros da barra de energia (devem bater com rtl/energia.v)
 ENERGIA_DIST_MIN = 5
 ENERGIA_DIST_MAX = 30
-ENERGIA_GANHO_PRESENCA = 1
-ENERGIA_GANHO_MOV = 2
+ENERGIA_GANHO_PRESENCA = 2
+ENERGIA_GANHO_MOV = 4
 ENERGIA_LIMIAR_MOV = 3
 ENERGIA_MAX = 255
 DURACAO_X2 = 480  # 8 s a 60 fps

@@ -1,0 +1,1 @@
+typst compile --root .. --font-path ../panfleto/assets --font-path /usr/share/texmf-dist/fonts/opentype/adobe/sourcesanspro apresentacao.typ

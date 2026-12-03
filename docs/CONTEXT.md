@@ -226,8 +226,8 @@ pc/diag_serial.py --port <porta>` (conta bytes, pacotes válidos e estados visto
 - **Barra de energia e multiplicador x2** (`energia.v`, em `fluxo_dados.v`): conta apenas em PLAY
   (`game_active`), congela em PAUSE e zera em COUNTDOWN (como `metricas.v`). Cada leitura válida do
   HC-SR04 (`5 ≤ dist_cm ≤ 30`; leituras 0 e fora da faixa são ignoradas e desarmam a comparação)
-  soma `+1` de presença (~15 s com a mão parada); se a leitura anterior também foi válida e
-  `|dist − dist_anterior| ≥ 3 cm`, soma `+2` extras (`+3` no total, ~5 s mexendo) e conta 1
+  soma `+2` de presença (~7,7 s com a mão parada); se a leitura anterior também foi válida e
+  `|dist − dist_anterior| ≥ 3 cm`, soma `+4` extras (`+6` no total, ~2,6 s mexendo) e conta 1
   `movimento` (16 bits). Ao saturar em `255`, liga `x2_ativo` automaticamente por `480` quadros
   (`8 s`), esvaziando linearmente sem encher e incrementando `ativacoes` (7 bits, satura em 127).
   Com `x2_ativo`, cada acerto de botão soma `2 × (100 + combo)`; sem punição, nunca gera erro e não
